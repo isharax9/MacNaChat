@@ -2,8 +2,15 @@
 
 MacNaChat is a cross-platform mobile chat application built with **Expo (SDK 51)**, **React Native (0.74.5)**, and **Expo Router**. It supports user registration (with optional profile avatar upload), mobile-number sign-in, session persistence via `AsyncStorage`, a live conversation list with online/offline indicators and read receipts, one-to-one messaging with periodic polling, and a profile summary screen.
 
-> **Backend URL:** Configured via `EXPO_PUBLIC_URL` in [`.env`](.env) (default: `https://chat-api.eer-wsd.com`).
+> **Backend API:** Powered by [isharax9/MacNaChat-BackEnd](https://github.com/isharax9/MacNaChat-BackEnd) *(Java EE 7 / Hibernate 4.3 / MySQL 8 / GlassFish 4)*. Configured via `EXPO_PUBLIC_URL` in [`.env`](.env) (default: `https://chat-api.eer-wsd.com`).
 > **Note:** At the time these docs and screenshots were captured, `chat-api.eer-wsd.com` did not resolve DNS. All screenshots below were captured from the live Android app running on a **Samsung Galaxy S26 Ultra (`SM_S948B`, Android 17)** connected to a temporary local mock server via `adb reverse`.
+
+## Connected Repositories
+
+| Component | Repository | Default Branch | Stack | Key Docs |
+| --- | --- | --- | --- | --- |
+| **Mobile Frontend** *(this repo)* | [isharax9/MacNaChat](https://github.com/isharax9/MacNaChat) *(public, [v2.2](https://github.com/isharax9/MacNaChat/releases/tag/v2.2))* | `main` | Expo SDK 51, React Native `0.74.5`, Expo Router | [Architecture](./docs/architecture.md) · [Screens](./docs/screens.md) · [API Ref](./docs/api-reference.md) |
+| **Backend API** | [isharax9/MacNaChat-BackEnd](https://github.com/isharax9/MacNaChat-BackEnd) *(private)* | `master` | Java EE 7 Web, Hibernate `4.3.1.Final`, MySQL 8, GlassFish 4 | [README](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/README.md) · [DB & Architecture](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/architecture.md) · [Backend API](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/api-reference.md) |
 
 ## Features
 
@@ -106,8 +113,12 @@ See [Setup & Deployment](./docs/setup-and-deployment.md) for Android Wireless De
 
 ## Documentation Index
 
-- **[Architecture](./docs/architecture.md)** — High-level diagram, routing & auth flow, `AsyncStorage` schema, fonts & assets inventory.
+### Mobile Frontend (`MacNaChat`)
+- **[Architecture](./docs/architecture.md)** — Full-stack diagram, routing & auth flow, `AsyncStorage` schema, fonts & assets inventory.
 - **[Screens](./docs/screens.md)** — Detailed reference for all 5 screens with screenshots, state, hooks, API calls, and alerts.
-- **[API Reference](./docs/api-reference.md)** — Every `/MacNaChat/*` endpoint, parameters, response shapes, and status code legends.
-- **[Setup & Deployment](./docs/setup-and-deployment.md)** — Prerequisites, `.env`, Wireless Debugging (`adb pair` / `adb connect` / `adb reverse`), local APK builds, and EAS profiles.
-- **[Known Issues & Recommendations](./docs/known-issues-and-recommendations.md)** — Codebase and runtime audit findings (security, UX, Android 17 16 KB alignment, dependency notes).
+- **[API Reference](./docs/api-reference.md)** — Every `/MacNaChat/*` endpoint linked to its backend servlet, plus unintegrated backend endpoints.
+- **[Setup & Deployment](./docs/setup-and-deployment.md)** — Prerequisites, `.env`, full-stack local setup, Wireless Debugging, local APK builds, and EAS profiles.
+- **[Known Issues & Recommendations](./docs/known-issues-and-recommendations.md)** — Frontend, Android 17, and cross-stack backend integration audit findings.
+
+### Backend API (`isharax9/MacNaChat-BackEnd`, private)
+- **[Backend README](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/README.md)** · **[Backend Architecture & ER Diagram](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/architecture.md)** · **[Backend API Reference](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/api-reference.md)** · **[Backend Setup & GlassFish Deployment](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/setup-and-deployment.md)** · **[Backend Known Issues](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/known-issues-and-recommendations.md)**

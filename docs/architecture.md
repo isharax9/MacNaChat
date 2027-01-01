@@ -1,12 +1,12 @@
 # Architecture
 
-MacNaChat is an Expo Managed mobile client using **file-based routing (`expo-router`)**, local session persistence (`AsyncStorage`), and a REST-style HTTP backend under the `/MacNaChat/*` context path (characteristic of a Java / Jakarta EE servlet API).
+MacNaChat is an Expo Managed mobile client using **file-based routing (`expo-router`)**, local session persistence (`AsyncStorage`), and the Java EE 7 / Hibernate 4.3 / MySQL 8 backend in [isharax9/MacNaChat-BackEnd](https://github.com/isharax9/MacNaChat-BackEnd) deployed under the `/MacNaChat/*` context path (`MacNaChat.war`).
 
-## High-Level Architecture
+## High-Level Full-Stack Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Device["Mobile App (Expo SDK 51 / RN 0.74.5)"]
+    subgraph Device["Mobile App (isharax9/MacNaChat — Expo SDK 51)"]
         direction TB
         SignIn["Sign In\n(app/index.js)"]
         SignUp["Sign Up\n(app/signup.js)"]
@@ -16,9 +16,17 @@ flowchart LR
         Storage[("AsyncStorage\nkeys: 'user', 'userId'")]
     end
 
-    subgraph Backend["Backend Server (EXPO_PUBLIC_URL)"]
-        API["/MacNaChat/*\nHTTP Endpoints"]
-        Avatars["/MacNaChat/AvatarImages/\n{mobile}.png"]
+    subgraph Backend["Backend Server (isharax9/MacNaChat-BackEnd — GlassFish 4)"]
+        Servlets["@WebServlet Controllers\n/MacNaChat/*"]
+        Extra["Unintegrated Servlets\n/UserProfile · /SendImage · /Test"]
+        Hibernate["Hibernate 4.3.1\n(HibernateUtil)"]
+        DB[("MySQL 8 — macna_chat\nuser · user_status\nchat · chat_status")]
+        Disk[("Servlet Disk\nAvatarImages/*.png\nChatImages/*.jpeg")]
+        Servlets --> Hibernate
+        Extra --> Hibernate
+        Hibernate --> DB
+        Servlets --> Disk
+        Extra --> Disk
     end
 
     SignIn -- "router.replace('/signup')" --> SignUp
@@ -33,13 +41,23 @@ flowchart LR
     Chat --> Storage
     About --> Storage
 
-    SignIn -- "POST /SignIn" --> API
-    SignUp -- "POST /SignUp (multipart)" --> API
-    Home -- "GET /LoadHomeData\nGET /SignOut" --> API
-    Chat -- "GET /LoadChat (5s poll)\nGET /SendChat" --> API
-    Home -- "Image URI" --> Avatars
-    Chat -- "Image URI" --> Avatars
+    SignIn -- "POST /SignIn" --> Servlets
+    SignUp -- "POST /SignUp (multipart)" --> Servlets
+    Home -- "GET /LoadHomeData\nGET /SignOut" --> Servlets
+    Chat -- "GET /LoadChat (5s poll)\nGET /SendChat" --> Servlets
+    Home -- "Image URI" --> Disk
+    Chat -- "Image URI" --> Disk
 ```
+
+## Companion Backend & Database Summary
+
+The backend (`isharax9/MacNaChat-BackEnd`) persists data in four MySQL tables mapped via JPA annotations:
+- **`user_status`:** Lookup table (`1 = Online`, `2 = Offline`).
+- **`chat_status`:** Lookup table (`1 = Seen`, `2 = Unseen`).
+- **`user`:** Accounts (`id`, `mobile`, `first_name`, `last_name`, `password`, `registered_date_time`, `user_status_id`).
+- **`chat`:** Messages (`id`, `from_user_id`, `to_user_id`, `message`, `date_time`, `chat_status_id`).
+
+Avatar PNGs uploaded during sign-up are stored in `web/AvatarImages/{mobile}.png` on the servlet host. For the complete ER diagram, Hibernate configuration, and servlet internals, see [Backend Architecture (`MacNaChat-BackEnd`)](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/architecture.md).
 
 ## Navigation & Routing
 

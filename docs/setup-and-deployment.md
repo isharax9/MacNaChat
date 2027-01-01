@@ -41,6 +41,30 @@ export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$PATH"
 
 ---
 
+## Full-Stack Local Setup (Frontend + Backend)
+
+To run MacNaChat end-to-end against the real Java EE 7 backend ([isharax9/MacNaChat-BackEnd](https://github.com/isharax9/MacNaChat-BackEnd)), keep both repositories side by side:
+
+```text
+MacNaChat/
+├── MacNaChatApp/        # This repository (Expo SDK 51)
+└── MacNaChat-BackEnd/   # Java EE 7 / Hibernate / MySQL backend
+```
+
+1. Follow [Backend Setup & Deployment](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/setup-and-deployment.md) to set up MySQL `macna_chat`, configure `hibernate.cfg.xml`, and deploy `MacNaChat.war` on GlassFish 4 (`http://localhost:8080/MacNaChat/`).
+2. Update `MacNaChatApp/.env`:
+   ```env
+   EXPO_PUBLIC_URL=http://127.0.0.1:8080
+   ```
+3. On a physical Android device over USB or Wireless Debugging, forward GlassFish port `8080` alongside Metro (`8081`):
+   ```zsh
+   adb reverse tcp:8081 tcp:8081
+   adb reverse tcp:8080 tcp:8080
+   ```
+4. Restart Metro with `--clear` so the updated `EXPO_PUBLIC_URL` is inlined. *(Note: use HTTPS/reverse proxy for Release builds, as Android blocks cleartext HTTP by default in release mode.)*
+
+---
+
 ## Running on a Physical Android Device (Wireless Debugging)
 
 1. Ensure your computer and Android phone are on the **same Wi-Fi network**.

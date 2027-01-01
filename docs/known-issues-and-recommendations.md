@@ -34,3 +34,15 @@ Findings observed during the source-code audit and live Android 17 (`SM_S948B`) 
 | 16 | **Unused imports, dependency & permission** | `app/index.js:8`, `app/signup.js:11`, `package.json`, `app.json` | `registerRootComponent` is imported in `index.js` and `signup.js` but unused (Expo Router manages the root). `react-native-image-picker` is listed in `package.json` but unused (`expo-image-picker` is used). `android.permission.RECORD_AUDIO` is declared in `app.json` despite no audio feature existing. |
 | 17 | **Mixed `Image` implementations** | `app/home.js:1` vs others | `home.js` imports `Image` from `react-native`, whereas `index.js`, `signup.js`, and `chat.js` use `expo-image`. Standardize on `expo-image` for consistent caching and rendering. |
 | 18 | **Duplicate/unused assets & prebuild warning** | `assets/`, `app.json` | `assets/logo.png`, `assets/splash.png`, `assets/icon.png`, `assets/adaptive-icon.png`, and `assets/user.png` are not referenced by `app.json` or `app/*.js`. `expo prebuild` also notes `expo-system-ui` should be installed to support `userInterfaceStyle`. |
+
+## Cross-Stack & Backend Integration Findings
+
+Verified by auditing the companion backend repository ([isharax9/MacNaChat-BackEnd](https://github.com/isharax9/MacNaChat-BackEnd)). See the full [Backend Known Issues](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/known-issues-and-recommendations.md) for server-side details.
+
+| # | Issue | Frontend ↔ Backend Location | Impact & Recommendation |
+| --- | --- | --- | --- |
+| 19 | **`SignUp` string `"false"` evaluated as truthy** | `app/signup.js` ↔ `SignUp.java` | Backend returns `"success": "false"` / `"true"` as JSON **strings**. In JS, `if (json.success)` evaluates `"false"` as `true`, showing validation errors as success alerts and redirecting to Sign In. Return real JSON booleans and check `json.success === true`. |
+| 20 | **Hibernate `Session` leak under 5-second chat polling** | `app/chat.js:52-54` ↔ `LoadChat.java:34` | `LoadChat.java` never closes its Hibernate `Session`. Combined with the app's 5-second polling interval, DB connections exhaust quickly. Close sessions in `try/finally` and consider WebSockets/SSE. |
+| 21 | **`SignOut` returns HTTP 200 plain text on errors** | `app/home.js:81-86` ↔ `SignOut.java:44-54` | Backend returns `200 OK` plain text even for `"User not found."` and `"Error signing out."`, so `response.ok` always clears `"user"` locally. Return JSON with proper `4xx`/`5xx` status codes. |
+| 22 | **Hardcoded DB credentials & plaintext passwords on backend** | `hibernate.cfg.xml`, `SignIn.java`, `UserProfile.java` | Live DB credentials are committed in the backend repo, passwords are stored/logged unhashed, and `user.password` is returned in JSON responses (consumed by `app/aboutme.js`). Rotate credentials, hash passwords, and omit `password` from response DTOs. |
+| 23 | **Unintegrated backend endpoints (`/UserProfile`, `/SendImage`)** | `MacNaChatApp` ↔ `UserProfile.java`, `SendImage.java` | Backend implements profile lookup and chat image uploads, but neither is wired into `app/aboutme.js` or `app/chat.js`. |
