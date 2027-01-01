@@ -10,7 +10,7 @@ MacNaChat is a cross-platform mobile chat application built with **Expo (SDK 51)
 | Component | Repository | Default Branch | Stack | Key Docs |
 | --- | --- | --- | --- | --- |
 | **Mobile Frontend** *(this repo)* | [isharax9/MacNaChat](https://github.com/isharax9/MacNaChat) *(public, [v2.2](https://github.com/isharax9/MacNaChat/releases/tag/v2.2))* | `main` | Expo SDK 51, React Native `0.74.5`, Expo Router | [Architecture](./docs/architecture.md) · [Screens](./docs/screens.md) · [API Ref](./docs/api-reference.md) |
-| **Backend API** | [isharax9/MacNaChat-BackEnd](https://github.com/isharax9/MacNaChat-BackEnd) *(private)* | `master` | Java EE 7 Web, Hibernate `4.3.1.Final`, MySQL 8, GlassFish 4 | [README](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/README.md) · [DB & Architecture](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/architecture.md) · [Backend API](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/api-reference.md) |
+| **Backend API** | [isharax9/MacNaChat-BackEnd](https://github.com/isharax9/MacNaChat-BackEnd) *(public)* | `master` | Java EE 7 Web, Hibernate `4.3.1.Final`, MySQL 8, GlassFish 4 | [README](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/README.md) · [DB & Architecture](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/architecture.md) · [Backend API](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/api-reference.md) |
 
 ## Features
 
@@ -120,5 +120,5 @@ See [Setup & Deployment](./docs/setup-and-deployment.md) for Android Wireless De
 - **[Setup & Deployment](./docs/setup-and-deployment.md)** — Prerequisites, `.env`, full-stack local setup, Wireless Debugging, local APK builds, and EAS profiles.
 - **[Known Issues & Recommendations](./docs/known-issues-and-recommendations.md)** — Frontend, Android 17, and cross-stack backend integration audit findings.
 
-### Backend API (`isharax9/MacNaChat-BackEnd`, private)
+### Backend API (`isharax9/MacNaChat-BackEnd`, public)
 - **[Backend README](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/README.md)** · **[Backend Architecture & ER Diagram](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/architecture.md)** · **[Backend API Reference](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/api-reference.md)** · **[Backend Setup & GlassFish Deployment](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/setup-and-deployment.md)** · **[Backend Known Issues](https://github.com/isharax9/MacNaChat-BackEnd/blob/master/docs/known-issues-and-recommendations.md)**
